@@ -35,7 +35,7 @@
 # as of Firefox 160 and Rust 1.100, vendoring cbindgen changes and require now sync.
 # please use vendoring script from Fedora: gen_cbindgen-vendor.sh
 # or manually run cargo vendor but after it run additional synchronization step included in this script
-%global use_bundled_cbindgen  1
+%global use_bundled_cbindgen  0
 
 # Optional Qt 6 build. The default (GTK) build is always done; enabling Qt
 # results in a WebKitGTK-style double build producing a separate firefox-qt
@@ -257,7 +257,7 @@ Name:		firefox
 # IMPORTANT: When updating, you MUST also update the l10n files by running
 # download.sh after editing the version number
 Version:	162.0
-Release:	%{?beta:0.%{beta}.}1
+Release:	%{?beta:0.%{beta}.}2
 License:	MPLv1+
 Group:		Networking/WWW
 Url:		https://www.mozilla.com/firefox/
