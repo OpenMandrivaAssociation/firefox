@@ -257,7 +257,7 @@ Name:		firefox
 # IMPORTANT: When updating, you MUST also update the l10n files by running
 # download.sh after editing the version number
 Version:	162.0
-Release:	%{?beta:0.%{beta}.}2
+Release:	%{?beta:0.%{beta}.}3
 License:	MPLv1+
 Group:		Networking/WWW
 Url:		https://www.mozilla.com/firefox/
@@ -423,6 +423,8 @@ BuildRequires:	pkgconfig(xinerama)
 BuildRequires:	pkgconfig(xscrnsaver)
 BuildRequires:	pkgconfig(xt)
 BuildRequires:	pkgconfig(zlib)
+BuildRequires:  wasi-libc
+BuildRequires:  wasi-libcxx
 %if %{with qt}
 BuildRequires:	pkgconfig(Qt6Core)
 BuildRequires:	pkgconfig(Qt6DBus)
@@ -614,7 +616,7 @@ ac_add_options --enable-webrtc
 ac_add_options --with-system-ffi
 ac_add_options --with-unsigned-addon-scopes=app,system
 ac_add_options --allow-addon-sideload
-ac_add_options --without-wasm-sandboxed-libraries
+ac_add_options --with-wasi-sysroot=/usr/wasm32-wasip1
 %ifarch %{aarch64}
 # doesnt seem to compile
 #ac_add_options --enable-rust-simd
